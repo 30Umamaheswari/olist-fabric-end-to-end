@@ -1,0 +1,69 @@
+table dim_seller
+	lineageTag: c310b6cb-9a12-49a4-a771-77f597eaf945
+	sourceLineageTag: [gold].[dim_seller]
+
+	column seller_zip_code_prefix
+		dataType: string
+		lineageTag: b4b8c2b7-8e30-4ff2-a712-b70000e94b49
+		sourceLineageTag: seller_zip_code_prefix
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: 0084e78e-25c9-4cfd-99ff-813210e134f5
+		sourceLineageTag: seller_id
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city
+		dataType: string
+		lineageTag: 5b2aca72-6c4d-40a6-ba9a-b39d129f1306
+		sourceLineageTag: seller_city
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: ed7f7e5d-ec55-4e70-947e-584cb48941fb
+		sourceLineageTag: seller_state
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column lat
+		dataType: double
+		lineageTag: 73a4c30c-c62d-444c-96a8-db7bd2ca5297
+		sourceLineageTag: lat
+		summarizeBy: none
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lng
+		dataType: double
+		lineageTag: ef563384-7c0d-4bb8-8daa-81f976632042
+		sourceLineageTag: lng
+		summarizeBy: none
+		sourceColumn: lng
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_seller = entity
+		mode: directLake
+		source
+			entityName: dim_seller
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_olist'
+

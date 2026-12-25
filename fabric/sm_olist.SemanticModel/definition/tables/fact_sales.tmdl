@@ -1,0 +1,145 @@
+table fact_sales
+	lineageTag: 71f5da96-babb-4898-b471-0274fdf7ec81
+	sourceLineageTag: [gold].[fact_sales]
+
+	measure Revenue = SUM(fact_sales[price])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: e9f21e45-1967-41e0-8b36-9e0226fe1ec9
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Freight = SUM(fact_sales[freight_value])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: bb31b7fb-d891-40f8-8f1b-5a3a8dc9d464
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Items Sold' = COUNTROWS(fact_sales)
+		formatString: 0
+		lineageTag: 9fd23715-8e5d-4907-acaf-2faad57d7d55
+
+		changedProperty = Name
+
+	column order_id
+		dataType: string
+		lineageTag: bd40b03e-e027-41b9-a3d8-c36f1172b420
+		sourceLineageTag: order_id
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bebb65f6-1709-4797-9cc4-bd3246ea884a
+		sourceLineageTag: order_item_id
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: d995ecee-3c72-48cc-9723-e4e26a6ade90
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: 6202b9f3-9d6b-4301-84c8-51f9c006a9a6
+		sourceLineageTag: seller_id
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 5833b893-333e-446b-9c5e-dfd4a5cd7d7a
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 568147d8-7c3c-41be-bbf8-e54564301a19
+		sourceLineageTag: purchase_date
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 2ce54db0-fe43-461e-a399-cbe1b43af90b
+		sourceLineageTag: order_status
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_full_months
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a4ca597a-6871-42f7-914b-0c13e8c45e25
+		sourceLineageTag: in_full_months
+		summarizeBy: none
+		sourceColumn: in_full_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: f9ed01cc-946a-464b-b17d-c3a32bb06a5c
+		sourceLineageTag: price
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: a9f536f8-448d-47e7-9982-bed05f96432a
+		sourceLineageTag: freight_value
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column item_total
+		dataType: double
+		lineageTag: 6ba94480-0e51-4ed8-980b-426666f8647c
+		sourceLineageTag: item_total
+		summarizeBy: sum
+		sourceColumn: item_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_sales = entity
+		mode: directLake
+		source
+			entityName: fact_sales
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_olist'
+

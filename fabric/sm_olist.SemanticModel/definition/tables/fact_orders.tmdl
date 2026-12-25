@@ -1,0 +1,221 @@
+table fact_orders
+	lineageTag: e4122657-d81b-4cb5-86c8-ad2d49b65f7e
+	sourceLineageTag: [gold].[fact_orders]
+
+	measure Orders = COUNTROWS(fact_orders)
+		formatString: 0
+		lineageTag: 358bf417-4a41-423e-be1c-8ec494516bbf
+
+		changedProperty = Name
+
+	measure 'Avg Order Value' = DIVIDE([Revenue], [Orders])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: ed347d41-c1f4-465f-88fa-0dbffd3ef085
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Late Delivery %' =
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS(fact_orders), fact_orders[is_late] = TRUE()),
+			    CALCULATE(COUNTROWS(fact_orders), NOT ISBLANK(fact_orders[is_late]))
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 0fcd4ca4-8949-4814-adf6-566b74241804
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Avg Delivery Days' = AVERAGE(fact_orders[delivery_days])
+		formatString: 0.00
+		lineageTag: dfb38be4-7866-4c09-a3a2-7266070129ef
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Avg Review Score' = AVERAGE(fact_orders[review_score])
+		formatString: 0.00
+		lineageTag: 51bcda55-3e30-4ee5-bd40-0475080cbf40
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure Customers = CALCULATE(DISTINCTCOUNT(dim_customer[customer_unique_id]), fact_orders)
+		formatString: 0
+		lineageTag: b1ef3941-3339-4ee4-8ae8-29ced37ec925
+
+		changedProperty = Name
+
+	column order_id
+		dataType: string
+		lineageTag: 51caf6c9-29dd-4347-80a0-3953f9edb328
+		sourceLineageTag: order_id
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 5adec4f4-2280-4d33-a3ca-58a8c4188f1d
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 6ecd77d3-a3a8-4562-b698-eaee6454564f
+		sourceLineageTag: order_status
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8b75c720-6c36-43ac-96b4-7a482e512396
+		sourceLineageTag: purchase_date
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_delivered
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c9bd425d-f0bd-41d3-b303-d652ce83f275
+		sourceLineageTag: is_delivered
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ada0a80f-30ed-4300-8b87-bb92595ec3af
+		sourceLineageTag: is_late
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_days
+		dataType: int64
+		formatString: 0
+		lineageTag: af8b0c59-4e5b-4dd7-97ce-c49385e3ffec
+		sourceLineageTag: delivery_days
+		summarizeBy: sum
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_full_months
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 35b39f27-58b1-4367-908d-b29183ba6c2f
+		sourceLineageTag: in_full_months
+		summarizeBy: none
+		sourceColumn: in_full_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_count
+		dataType: int64
+		formatString: 0
+		lineageTag: ee7f889a-1d46-4587-af28-5ac514802e28
+		sourceLineageTag: item_count
+		summarizeBy: sum
+		sourceColumn: item_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column items_value
+		dataType: double
+		lineageTag: a9c78a2c-4252-46c1-92d2-516334bd3a34
+		sourceLineageTag: items_value
+		summarizeBy: sum
+		sourceColumn: items_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: a633b408-0fe4-4efc-a093-8dd72525e7e6
+		sourceLineageTag: freight_value
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_value
+		dataType: double
+		lineageTag: 917837ba-ed68-4539-b049-67da38635035
+		sourceLineageTag: payment_value
+		summarizeBy: sum
+		sourceColumn: payment_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column installments
+		dataType: int64
+		formatString: 0
+		lineageTag: c42bf3b6-1c5b-47dc-8d3d-d0dfdfe6c841
+		sourceLineageTag: installments
+		summarizeBy: sum
+		sourceColumn: installments
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type
+		dataType: string
+		lineageTag: 058fb1f8-e04c-4bfe-a1ec-2e58bbba140f
+		sourceLineageTag: payment_type
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e4496d1-7a3d-457a-af31-17f13604391c
+		sourceLineageTag: review_score
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_comment
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 73d11088-55cd-4dda-8877-35c0d6fdb997
+		sourceLineageTag: has_comment
+		summarizeBy: none
+		sourceColumn: has_comment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_orders = entity
+		mode: directLake
+		source
+			entityName: fact_orders
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_olist'
+
