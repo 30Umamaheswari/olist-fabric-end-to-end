@@ -3,14 +3,14 @@ table fact_sales
 	sourceLineageTag: [gold].[fact_sales]
 
 	measure Revenue = SUM(fact_sales[price])
-		formatString: \$#,0;(\$#,0);\$#,0
+		formatString: "R$"#,0.00
 		lineageTag: e9f21e45-1967-41e0-8b36-9e0226fe1ec9
 
 		changedProperty = Name
 
 		changedProperty = FormatString
 
-		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure Freight = SUM(fact_sales[freight_value])
 		formatString: \$#,0;(\$#,0);\$#,0
@@ -25,6 +25,16 @@ table fact_sales
 	measure 'Items Sold' = COUNTROWS(fact_sales)
 		formatString: 0
 		lineageTag: 9fd23715-8e5d-4907-acaf-2faad57d7d55
+
+		changedProperty = Name
+
+	measure 'Revenue Card' = "R$ " & FORMAT([Revenue] / 1000000, "#,0.00") & "M"
+		lineageTag: fba4d2c9-6390-43e7-b067-615e5f49a0b3
+
+		changedProperty = Name
+
+	measure 'AOV Card' = "R$ " & FORMAT([Avg Order Value], "#,0.00")
+		lineageTag: a1206a6f-0b16-4db3-a3e5-fec462df602b
 
 		changedProperty = Name
 

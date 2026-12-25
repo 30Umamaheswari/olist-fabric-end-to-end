@@ -9,14 +9,14 @@ table fact_orders
 		changedProperty = Name
 
 	measure 'Avg Order Value' = DIVIDE([Revenue], [Orders])
-		formatString: \$#,0;(\$#,0);\$#,0
+		formatString: "R$"#,0.00
 		lineageTag: ed347d41-c1f4-465f-88fa-0dbffd3ef085
 
 		changedProperty = Name
 
 		changedProperty = FormatString
 
-		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure 'Late Delivery %' =
 			
@@ -50,6 +50,35 @@ table fact_orders
 	measure Customers = CALCULATE(DISTINCTCOUNT(dim_customer[customer_unique_id]), fact_orders)
 		formatString: 0
 		lineageTag: b1ef3941-3339-4ee4-8ae8-29ced37ec925
+
+		changedProperty = Name
+
+	measure 'Review Card' = ```
+			FORMAT([Avg Review Score], "0.00") & " / 5"
+			
+			```
+		lineageTag: 24bf8409-af85-422f-975f-3a8aa9f02124
+
+		changedProperty = Name
+
+	measure 'Late Card' = FORMAT([Late Delivery %], "0.0%")
+		lineageTag: 9eedde9e-9c5f-4dee-9bf4-147b853145e7
+
+		changedProperty = Name
+
+	measure 'Customers Card' = ```
+			FORMAT([Customers], "#,0")
+			
+			```
+		lineageTag: 7afb53a9-7fcc-4f08-a35e-6c24c563ffc5
+
+		changedProperty = Name
+
+	measure 'Orders Card' = ```
+			FORMAT([Orders], "#,0")
+			
+			```
+		lineageTag: 22f3a563-9e49-4e8e-beb3-de120f7a7af0
 
 		changedProperty = Name
 
