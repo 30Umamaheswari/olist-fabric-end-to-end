@@ -44,7 +44,7 @@ flowchart LR
 
 ## Tech Stack
 
-Microsoft Fabric (Lakehouse with schemas, Notebook, Semantic model, Power BI) · PySpark · Delta Lake · DAX · Direct Lake · Fabric Git integration with GitHub · Python (pandas, kagglehub)
+Microsoft Fabric (Lakehouse with schemas, Notebooks, Semantic model, Power BI) · PySpark · Delta Lake · DAX · Direct Lake · Fabric Git integration with GitHub · Python (pandas, kagglehub)
 
 ---
 
@@ -126,7 +126,7 @@ olist-fabric-end-to-end/
 │   ├── lh_olist.Lakehouse
 │   ├── sm_olist.SemanticModel
 │   └── rpt_olist.Report
-├── notebooks/
+├── notebook/
 │   └── 00_olist_first_look.ipynb    # first data exploration in Colab
 ├── data/
 │   └── README.md                    # how to download the dataset
