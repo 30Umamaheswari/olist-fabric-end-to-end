@@ -44,7 +44,7 @@ flowchart LR
 
 ## Tech Stack
 
-Microsoft Fabric (Lakehouse with schemas, Notebooks, Semantic model, Power BI) · PySpark · Delta Lake · DAX · Direct Lake · Fabric Git integration with GitHub · Python (pandas, kagglehub)
+Microsoft Fabric (Lakehouse with schemas, Notebook, Semantic model, Power BI) · PySpark · Delta Lake · DAX · Direct Lake · Fabric Git integration with GitHub · Python (pandas, kagglehub)
 
 ---
 
