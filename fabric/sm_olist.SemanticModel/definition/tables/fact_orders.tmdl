@@ -82,6 +82,36 @@ table fact_orders
 
 		changedProperty = Name
 
+	measure 'Late Orders' = CALCULATE(COUNTROWS(fact_orders), fact_orders[is_late] = TRUE())
+		formatString: 0
+		lineageTag: 1443b0db-7825-47c7-828e-53ded0df1931
+
+		changedProperty = Name
+
+	measure 'Late Orders Card' = FORMAT([Late Orders], "#,0")
+		lineageTag: a836db8d-a88d-47fd-9114-56be9380198d
+
+		changedProperty = Name
+
+	measure 'Delivery Card' = FORMAT([Avg Delivery Days], "0.0") & " days"
+		lineageTag: c0f71deb-e7f7-4eb4-9bd2-88f20fcb0c64
+
+		changedProperty = Name
+
+	measure 'Review On-time' = CALCULATE([Avg Review Score], fact_orders[is_late] = FALSE())
+		lineageTag: 3359452b-1faa-4e50-a6f2-fb46f2a73061
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Review Late' = CALCULATE([Avg Review Score], fact_orders[is_late] = TRUE())
+		lineageTag: d7fcbb70-af0b-462b-a967-e5c9872ab229
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column order_id
 		dataType: string
 		lineageTag: 51caf6c9-29dd-4347-80a0-3953f9edb328
